@@ -1,0 +1,27 @@
+/**
+ * Bytecode instruction set. Each instruction is two ints: opcode and argument.
+ * Changing the order or meaning of these requires bumping SNAPSHOT_VERSION.
+ */
+export enum Op {
+  NOP, LOAD_CONST, LOAD_FAST, STORE_FAST, DELETE_FAST, LOAD_DEREF, STORE_DEREF, DELETE_DEREF, LOAD_CLOSURE,
+  LOAD_GLOBAL, STORE_GLOBAL, DELETE_GLOBAL, LOAD_NAME, STORE_NAME, DELETE_NAME, LOAD_ATTR, STORE_ATTR, DELETE_ATTR,
+  LOAD_METHOD, SUBSCR, STORE_SUBSCR, DELETE_SUBSCR, BINARY, INPLACE, COMPARE, UNARY, POP, DUP, DUP2, ROT2, ROT3,
+  JUMP, JUMP_IF_FALSE, JUMP_IF_TRUE, JUMP_IF_FALSE_OR_POP, JUMP_IF_TRUE_OR_POP, BUILD_TUPLE, BUILD_LIST, BUILD_SET,
+  BUILD_MAP, LIST_APPEND, SET_ADD, MAP_ADD, LIST_EXTEND, SET_UPDATE, DICT_UPDATE, DICT_MERGE, LIST_TO_TUPLE,
+  BUILD_SLICE, FORMAT, BUILD_STRING, UNPACK, UNPACK_EX, GET_ITER, FOR_ITER, CALL, CALL_METHOD, CALL_KW, CALL_EX,
+  MAKE_FUNCTION, RETURN, YIELD, SEND, SETUP_TRY, SETUP_WITH, POP_BLOCK, POP_EXCEPT, RERAISE, RAISE, MATCH_EXC, BEFORE_WITH,
+  WITH_EXC, BUILD_CLASS, IMPORT, IMPORT_FROM, IMPORT_STAR, LOAD_ASSERT, ANNOTATE,
+}
+
+export const BINARY_OPS = ['+', '-', '*', '/', '//', '%', '**', '<<', '>>', '&', '|', '^', '@'];
+export enum Bin { ADD, SUB, MUL, DIV, FLOORDIV, MOD, POW, SHL, SHR, AND, OR, XOR, MATMUL }
+
+export const COMPARE_OPS = ['<', '<=', '==', '!=', '>', '>=', 'in', 'not in', 'is', 'is not'];
+export enum Cmp { LT, LE, EQ, NE, GT, GE, IN, NOT_IN, IS, IS_NOT }
+
+export const UNARY_OPS = ['not', '-', '+', '~'];
+
+/** MAKE_FUNCTION flag bits. */
+export const FN_DEFAULTS = 1;
+export const FN_KWDEFAULTS = 2;
+export const FN_CLOSURE = 4;

@@ -1,0 +1,22 @@
+{
+  "name": "resumable-python",
+  "version": "0.1.0",
+  "description": "A metered Python interpreter whose running programs can be paused, saved as bytes and resumed elsewhere",
+  "license": "MIT",
+  "author": "Rishi Golechha",
+  "type": "module",
+  "private": true,
+  "main": "dist/index.js",
+  "bin": { "rpy": "dist/cli.js" },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "4.0.14"
+  }
+}
