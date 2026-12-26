@@ -7,3 +7,4 @@ web/build/
 *.snap
 .DS_Store
 .rpy-key
+NOTES.local.md
