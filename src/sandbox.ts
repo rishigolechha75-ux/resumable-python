@@ -2,7 +2,8 @@
 import './prelude.ts';
 import { compile } from './compiler.ts';
 import { PySyntaxError } from './lexer.ts';
-import { LimitError, PyDict, PyError, PyException, PyExternal, PyFloat, PyList, PySet, PyTuple, type Value } from './objects.ts';
+import { floatRepr, strRepr } from './format.ts';
+import { LimitError, PyClass, PyDict, PyError, PyException, PyExternal, PyFloat, PyFunction, PyInstance, PyList, PyModule, PySet, PyTuple, type Value } from './objects.ts';
 import { norm } from './numbers.ts';
 import * as ops from './ops.ts';
 import { restore, save, type SnapshotDoc, SnapshotError } from './snapshot.ts';
@@ -86,6 +87,16 @@ export class Sandbox {
     const e = new PyException(EXC[type] ?? EXC.RuntimeError, [message]);
     return this.guard(() => { this.vm.reject(e); return this.vm.run(maxSteps); });
   }
+  /** The call stack, outermost first, with short previews of each frame's variables. Never runs sandboxed code. */
+  inspect(): FrameInfo[] {
+    return this.vm.frames.filter((f) => !this.vm.isPrelude(f.code)).map((f) => {
+      const vars: [string, string][] = [];
+      const show = (name: string, v: Value | undefined) => { if (v !== undefined && !name.startsWith('__') && !(v instanceof PyExternal) && !(v instanceof PyModule)) vars.push([name, preview(v)]); };
+      if (f.func === null || f.ns) (f.ns ?? f.globals).m.forEach((v, k) => show(k, v));
+      else { f.code.varnames.forEach((n, i) => { if (!f.code.cellvars.includes(n)) show(n, f.locals[i]); }); [...f.code.cellvars, ...f.code.freevars].forEach((n, i) => show(n, f.cells[i].v)); }
+      return { name: f.code.name, line: f.code.lines[(this.vm.pending || f !== this.vm.frames[this.vm.frames.length - 1] ? Math.max(0, f.pc - 2) : f.pc) >> 1] ?? 0, vars };
+    });
+  }
   private needPending() { if (!this.vm.pending) throw new Error('no external call is pending'); }
 
   private guard(f: () => boolean): Outcome {
@@ -119,6 +130,27 @@ export class Sandbox {
       traceback: ['Traceback (most recent call last):', ...lines, message ? `${e.cls.name}: ${message}` : e.cls.name].join('\n'),
     };
   }
+}
+
+export interface FrameInfo { name: string; line: number; vars: [name: string, preview: string][] }
+
+/** A short description of a value made without calling __repr__, so inspecting cannot change the program. */
+function preview(v: Value, depth = 0): string {
+  if (typeof v === 'string') return strRepr(v.length > 40 ? v.slice(0, 40) + '…' : v);
+  if (v === null) return 'None';
+  if (typeof v === 'boolean') return v ? 'True' : 'False';
+  if (typeof v === 'bigint') return typeof v === 'bigint' && v.toString(16).length > 40 ? '<large int>' : String(v);
+  if (typeof v !== 'object') return String(v);
+  if (v instanceof PyFloat) return floatRepr(v.v);
+  const some = (xs: Value[], n: number) => (depth > 1 ? '…' : xs.slice(0, 8).map((x) => preview(x, depth + 1)).join(', ') + (n > 8 ? ', …' : ''));
+  if (v instanceof PyList) return `[${some(v.items, v.items.length)}]`;
+  if (v instanceof PyTuple) return `(${some(v.items, v.items.length)}${v.items.length === 1 ? ',' : ''})`;
+  if (v instanceof PySet) return `{${some(v.t.liveKeys(), v.t.size)}}`;
+  if (v instanceof PyDict) { const vals = v.t.liveVals(); return depth > 1 ? '{…}' : `{${v.t.liveKeys().slice(0, 8).map((k, i) => `${preview(k, depth + 1)}: ${preview(vals[i], depth + 1)}`).join(', ')}${v.t.size > 8 ? ', …' : ''}}`; }
+  if (v instanceof PyInstance) { const xs = [...v.attrs]; return `${v.cls.name}(${depth > 1 ? '…' : xs.slice(0, 5).map(([k, x]) => `${k}=${preview(x, depth + 1)}`).join(', ')})`; }
+  if (v instanceof PyFunction) return `function ${v.code.name}`;
+  if (v instanceof PyClass) return `class ${v.name}`;
+  return `<${typeName(v)}>`;
 }
 
 /** Copies a Python value out. Objects without a plain equivalent become their type name in angle brackets. */

@@ -244,12 +244,14 @@ def('sum', (vm, args, kw) => {
     let c = 0;
     for (; i < xs.length && num(xs[i]); i++) {
       const v = xs[i];
+      if (typeof v === 'bigint' && (v >= 2n ** 63n || v < -(2n ** 63n))) break;
       if (!(v instanceof PyFloat)) { f += typeof v === 'boolean' ? Number(v) : toFloat(v as Int); continue; }
       const t = f + v.v;
       c += Math.abs(f) >= Math.abs(v.v) ? f - t + v.v : v.v - t + f;
       f = t;
     }
-    acc = new PyFloat(c && Number.isFinite(c) ? f + c : f);
+    // Leaving the float loop early (a non-number, or an int wider than 64 bits) discards the compensation there too.
+    acc = new PyFloat(i === xs.length && c && Number.isFinite(c) ? f + c : f);
   }
   for (; i < xs.length; i++) acc = ops.binary(vm, Bin.ADD, acc, xs[i]);
   return acc;

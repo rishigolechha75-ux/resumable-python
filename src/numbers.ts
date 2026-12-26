@@ -251,7 +251,7 @@ export function intToStr(vm: VM, v: Int): string {
 }
 
 export function parseInt10(vm: VM, text: string, base: number): Int {
-  const bad = () => err('ValueError', `invalid literal for int() with base ${base}: ${strRepr(text)}`);
+  const bad = () => err('ValueError', `invalid literal for int() with base ${base}: ${strRepr(text).slice(0, 200)}`);
   let s = text.trim().toLowerCase().replace(/(?<=[0-9a-z])_(?=[0-9a-z])/g, '');
   let neg = false;
   if (s[0] === '+' || s[0] === '-') { neg = s[0] === '-'; s = s.slice(1); }

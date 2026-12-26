@@ -16,3 +16,6 @@ def c():
 z = c()
 print(next(islice(z, 3, 4)), next(z), next(islice(z, 0, 1)))
 print(next(islice((x for x in [5,6,7]), 2, None)))
+try: int('9x' * 300)
+except ValueError as e: print(len(str(e)), str(e)[-9:])
+print(sum([1e-7, 0.5, -(3**40)]), sum([0.1]*3 + [2**62]), sum([0.1, 0.2, 2**70, 0.3]))

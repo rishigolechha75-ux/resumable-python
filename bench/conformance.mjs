@@ -18,7 +18,7 @@ export function runHere(src) {
 export const mask = (s) => s?.replace(/0x[0-9a-f]{6,}/g, '0x?') ?? null;
 
 /** Sorts a mismatch into a cause. Lines after a failed assert are missing, so only the common prefix is compared. */
-function classify(a, b) {
+export function classify(a, b) {
   if (/^(ModuleNotFoundError|ImportError|SyntaxError)|not supported|is not defined|has no attribute/.test(a.err ?? '')) return 'unsupported';
   if (/^limit/.test(a.err ?? '')) return 'step-limit';
   const x = a.out.split('\n'); const y = b.out.split('\n');
