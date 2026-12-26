@@ -86,12 +86,12 @@ function billDiv(vm: VM, a: Int, b: Int) { vm.charge(Math.floor(((bitLength(a) >
 /** Correctly rounded int / int, even when neither operand fits in a double. */
 export function truediv(a: Int, b: Int): number {
   if (b === 0) throw err('ZeroDivisionError', 'division by zero');
-  if (typeof a === 'number' && typeof b === 'number') return a / b + 0;
+  if (typeof a === 'number' && typeof b === 'number') return a / b;
   let x = BigInt(a); let y = BigInt(b);
   const neg = x < 0n !== y < 0n;
   if (x < 0n) x = -x;
   if (y < 0n) y = -y;
-  if (x === 0n) return 0;
+  if (x === 0n) return neg ? -0 : 0;
   const shift = Math.max(66 - (bitLength(x) - bitLength(y)), -bitLength(x));
   if (shift >= 0) x <<= BigInt(shift); else y <<= BigInt(-shift);
   let q = x / y;

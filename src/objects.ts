@@ -103,6 +103,8 @@ export class PyDictView extends PyObj {
 }
 export class PyRange extends PyObj {
   start: number; stop: number; step: number; len: number;
+  /** The exact stop when it is beyond the safe integers, as in range(n, sys.maxsize). */
+  bigStop: bigint | null = null;
   constructor(start: number, stop: number, step: number) {
     super();
     this.start = start; this.stop = stop; this.step = step;

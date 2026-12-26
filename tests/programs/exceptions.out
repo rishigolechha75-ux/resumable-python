@@ -1,0 +1,52 @@
+ok [1, 2, (7, 'boom', ('boom',))]
+ok 1
+ok 2
+ok [0, 0, -1, 2, -2, -3]
+ZeroDivisionError | division by zero | None | None
+KeyError | 'k' | None | None
+IndexError | list index out of range | None | None
+ValueError | invalid literal for int() with base 10: 'x' | None | None
+TypeError | can only concatenate str (not "int") to str | None | None
+NameError | name 'undefined_name' is not defined | None | None
+AttributeError | 'int' object has no attribute 'foo' | None | None
+AttributeError | 'NoneType' object has no attribute 'x' | None | None
+TypeError | object of type 'int' has no len() | None | None
+TypeError | '<' not supported between instances of 'int' and 'str' | None | None
+TypeError | <lambda>() missing 2 required positional arguments: 'a' and 'b' | None | None
+TypeError | <lambda>() missing 1 required keyword-only argument: 'k' | None | None
+TypeError | <lambda>.<locals>.<lambda>() takes 1 positional argument but 2 were given | None | None
+TypeError | <lambda>.<locals>.<lambda>() got an unexpected keyword argument 'y' | None | None
+TypeError | 'int' object is not callable | None | None
+ValueError | substring not found | None | None
+ValueError | list.remove(x): x not in list | None | None
+KeyError | 'q' | None | None
+IndexError | pop from empty list | None | None
+StopIteration |  | None | None
+TypeError | unhashable type: 'list' | None | None
+TypeError | unhashable type: 'set' | None | None
+TypeError | '<' not supported between instances of 'str' and 'int' | None | None
+ValueError | max() iterable argument is empty | None | None
+TypeError | sequence item 0: expected str instance, int found | None | None
+ValueError | chr() arg not in range(0x110000) | None | None
+UnboundLocalError | cannot access local variable 'zz' where it is not associated with a value | None | None
+ValueError | b | None | KeyError('a')
+ValueError | b | KeyError('a') | KeyError('a')
+cleanup
+ZeroDivisionError | division by zero | None | None
+ValueError | too many values to unpack (expected 2) | None | None
+ValueError | not enough values to unpack (expected at least 2, got 1) | None | None
+TypeError | cannot unpack non-iterable int object | None | None
+enter 1
+enter 2
+1 2
+exit 2 RuntimeError inside
+exit 1 RuntimeError inside
+ok after
+enter 0
+exit 0 None None
+enter 1
+exit 1 None None
+ok 1
+done
+RecursionError maximum recursion depth exceeded
+AssertionError('message')

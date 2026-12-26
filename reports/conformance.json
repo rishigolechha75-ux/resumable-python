@@ -1,0 +1,198 @@
+{
+  "sets": {
+    "mbpp": {
+      "programs": 974,
+      "identical": 951,
+      "unsupported": 11,
+      "step-limit": 1,
+      "set-order": 9,
+      "float-ulp": 1,
+      "other": 1
+    },
+    "humaneval": {
+      "programs": 164,
+      "identical": 158,
+      "unsupported": 6,
+      "step-limit": 0,
+      "set-order": 0,
+      "float-ulp": 0,
+      "other": 0
+    }
+  },
+  "failures": [
+    {
+      "id": "mbpp/2",
+      "kind": "set-order",
+      "here": "AssertionError: ",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/87",
+      "kind": "unsupported",
+      "here": "AttributeError: module 'collections' has no attribute 'ChainMap'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/111",
+      "kind": "set-order",
+      "here": "AssertionError: ",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/123",
+      "kind": "step-limit",
+      "here": "limit: step limit of 50000000 exceeded",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/124",
+      "kind": "unsupported",
+      "here": "SyntaxError: complex numbers are not supported",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/137",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'array'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/180",
+      "kind": "float-ulp",
+      "here": null,
+      "cpython": "AssertionError: "
+    },
+    {
+      "id": "mbpp/193",
+      "kind": "set-order",
+      "here": "AssertionError: ",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/252",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'cmath'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/442",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'array'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/473",
+      "kind": "set-order",
+      "here": null,
+      "cpython": null
+    },
+    {
+      "id": "mbpp/490",
+      "kind": "set-order",
+      "here": null,
+      "cpython": null
+    },
+    {
+      "id": "mbpp/493",
+      "kind": "other",
+      "here": null,
+      "cpython": "AssertionError: "
+    },
+    {
+      "id": "mbpp/530",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'array'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/579",
+      "kind": "set-order",
+      "here": "AssertionError: ",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/590",
+      "kind": "unsupported",
+      "here": "SyntaxError: complex numbers are not supported",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/596",
+      "kind": "unsupported",
+      "here": "AttributeError: module 'sys' has no attribute 'getsizeof'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/642",
+      "kind": "set-order",
+      "here": null,
+      "cpython": null
+    },
+    {
+      "id": "mbpp/688",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'cmath'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/769",
+      "kind": "set-order",
+      "here": "AssertionError: ",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/821",
+      "kind": "unsupported",
+      "here": "AttributeError: module 'collections' has no attribute 'ChainMap'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/910",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'datetime'",
+      "cpython": null
+    },
+    {
+      "id": "mbpp/945",
+      "kind": "set-order",
+      "here": null,
+      "cpython": null
+    },
+    {
+      "id": "HumanEval/32",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'random'",
+      "cpython": null
+    },
+    {
+      "id": "HumanEval/38",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'random'",
+      "cpython": null
+    },
+    {
+      "id": "HumanEval/50",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'random'",
+      "cpython": null
+    },
+    {
+      "id": "HumanEval/53",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'random'",
+      "cpython": null
+    },
+    {
+      "id": "HumanEval/160",
+      "kind": "unsupported",
+      "here": "NameError: name 'eval' is not defined",
+      "cpython": null
+    },
+    {
+      "id": "HumanEval/162",
+      "kind": "unsupported",
+      "here": "ModuleNotFoundError: No module named 'hashlib'",
+      "cpython": null
+    }
+  ]
+}

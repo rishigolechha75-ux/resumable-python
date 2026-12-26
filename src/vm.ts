@@ -34,6 +34,8 @@ export const DEFAULT_LIMITS: Limits = { maxSteps: 50_000_000, maxMemory: 64 << 2
 
 /** Returned by call() when it pushed a frame instead of producing a value. */
 export const PUSHED = new PyCell();
+/** Drain marker: materialise argument 0, but only if it is the only one (min and max). */
+export const SOLE_ARG = -1;
 const MAX_NESTED_LOOPS = 60;
 
 export interface PendingCall { name: string; args: Value[]; kwargs: Map<string, Value> }
@@ -206,7 +208,8 @@ export class VM {
   }
 
   callBuiltin(fn: PyBuiltin | PyClass, args: Value[], kw: Map<string, Value> | null): Value {
-    for (const i of fn.drain) {
+    for (let i of fn.drain) {
+      if (i === SOLE_ARG) { if (args.length !== 1) continue; i = 0; }
       if (i < args.length && ops.isLazy(args[i]) && ops.isIterable(args[i])) {
         // Materialise the lazy argument in bytecode, where it can be paused, then retry this call.
         const kd = new PyDict();

@@ -1,0 +1,14 @@
+DBCA ['D', 'B', 'C', 'A', 'Meta1', 'object'] D 1 True False False
+10 50.0 [1, 2]
+too cold
+property 'x' of 'Ro' object has no setter
+<4 6> <4 6> <3 6> <-1 -2> False 2 [1, 2] True 2 (2,) 11 1.0|2.0 1|2 Vec(1, 2) <3 4> [Vec(1, 2), Vec(3, 4)]
+<2 3> True
+unsupported operand type(s) for +: 'Vec' and 'int'
+[0, 1, 4, 9] True [0, 1, 4, 9]
+[2, 1, 0] 6 4 [1, 0] {'a': 8, 'b': 7} 0 none
+1 B C True False
+A
+True True True True True True
+1 True False Plain
+2

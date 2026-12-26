@@ -6,10 +6,10 @@ import {
   PyFunction, PyBuiltin, PyInstance, PyIter, PyList, PyMethod, PyObj, PyProperty, PyRange, PySet, PySlice, PyStatic, PySuper, PyTuple,
   ReversedIter, Table, type Value, ZipIter,
 } from './objects.ts';
-import { Bin } from './opcodes.ts';
+import { Bin, Cmp } from './opcodes.ts';
 import * as ops from './ops.ts';
 import { BUILTINS, CLASSES, def, err, EXC, isSub, T, typeName, typeOf } from './types.ts';
-import { BUILTIN_NS, type VM } from './vm.ts';
+import { BUILTIN_NS, SOLE_ARG, type VM } from './vm.ts';
 
 /** Reads keyword arguments for a native function, rejecting unknown ones. */
 export function kwargs(fn: string, kw: Map<string, Value> | null, ...names: string[]): (Value | undefined)[] {
@@ -131,10 +131,14 @@ ctor(T.defaultdict, (vm, args, kw) => {
 ctor(T.Counter, (vm, args, kw) => { const d = new PyDict(); d.kind = 'Counter'; vm.alloc(120); countInto(vm, d, args[0], kw, 1); return d; }, [0]);
 ctor(T.range, (_vm, args) => {
   arity('range', args, 1, 3);
-  const n = args.map(intArg);
+  const at = args.length === 1 ? 0 : 1;
+  const big = typeof args[at] === 'bigint' ? args[at] : null;
+  const n = args.map((a, i) => (i === at && big !== null ? Number(big) : intArg(a)));
   const step = n[2] ?? 1;
   if (step === 0) throw err('ValueError', 'range() arg 3 must not be zero');
-  return n.length === 1 ? new PyRange(0, n[0], 1) : new PyRange(n[0], n[1], step);
+  const r = n.length === 1 ? new PyRange(0, n[0], 1) : new PyRange(n[0], n[1], step);
+  r.bigStop = big;
+  return r;
 });
 ctor(T.slice, (_vm, args) => { arity('slice', args, 1, 3); return args.length === 1 ? new PySlice(null, args[0], null) : new PySlice(args[0], args[1], args[2] ?? null); });
 ctor(T.type, (_vm, args) => { if (args.length !== 1) throw err('TypeError', 'type() with three arguments is not supported'); return typeOf(args[0]); });
@@ -182,9 +186,10 @@ export const callable = (v: Value): boolean =>
 
 def('print', (vm, args, kw) => {
   const [sep, end] = kwargs('print', kw, 'sep', 'end', 'flush', 'file');
-  const s = args.map((a) => ops.str(vm, a)).join(sep === undefined || sep === null ? ' ' : (sep as string));
-  vm.charge(s.length >> 4);
-  vm.write(s + (end === undefined || end === null ? '\n' : (end as string)));
+  const gap = sep === undefined || sep === null ? ' ' : (sep as string);
+  // Written piecewise: if converting a later argument raises, the earlier ones have been printed.
+  args.forEach((a, i) => { if (i) vm.write(gap); const s = ops.str(vm, a); vm.charge(s.length >> 4); vm.write(s); });
+  vm.write(end === undefined || end === null ? '\n' : (end as string));
   return null;
 });
 def('len', (vm, args) => {
@@ -193,7 +198,7 @@ def('len', (vm, args) => {
   if (v instanceof PyList || v instanceof PyTuple) return v.items.length;
   if (typeof v === 'string') { vm.charge(v.length >> 8); return strLen(v); }
   if (v instanceof PyDict || v instanceof PySet) return v.t.size;
-  if (v instanceof PyRange) return v.len;
+  if (v instanceof PyRange) { if (!Number.isSafeInteger(v.len)) throw err('OverflowError', 'Python int too large to convert to C ssize_t'); return v.len; }
   if (v instanceof PyDictView) return v.d.t.size;
   const r = ops.callSpecial(vm, v, '__len__');
   if (r !== undefined) { if (typeof r !== 'number') throw err('TypeError', `'${typeName(r)}' object cannot be interpreted as an integer`); if (r < 0) throw err('ValueError', '__len__() should return >= 0'); return r; }
@@ -221,7 +226,7 @@ for (const name of ['min', 'max'] as const) {
     let best = xs[0];
     for (let i = 1; i < xs.length; i++) if (name === 'min' ? ops.lt(vm, xs[i], best) : ops.truth(vm, ops.compare(vm, 4, xs[i], best))) best = xs[i];
     return best;
-  }, [0]);
+  }, [SOLE_ARG]);
 }
 def('sum', (vm, args, kw) => {
   const [s] = kwargs('sum', kw, 'start');
@@ -382,6 +387,21 @@ def('_set_field', (vm, args) => { vm.alloc(48); (args[0] as PyInstance).attrs.se
 const om = (name: string, fn: NonNullable<PyClass['ctor']>) => T.object.ns.m.set(name, def(`object.${name}`, fn));
 om('__init__', (_vm, args) => { if (args.length > 1 && !(args[0] instanceof PyException)) throw err('TypeError', 'object.__init__() takes exactly one argument (the instance to initialize)'); return null; });
 om('__repr__', (vm, args) => { const o = args[0]; return o instanceof PyInstance ? `<__main__.${o.cls.name} object at 0x${(0x7f0000000000 + oidOf(o) * 16).toString(16)}>` : ops.repr(vm, o); });
+/** Operators spelled as method calls on built-in values, e.g. (1).__add__ or some_list.__contains__. */
+const operator2 = (types: PyClass[], name: string, fn: (vm: VM, a: Value, b: Value) => Value) => {
+  for (const c of types) c.ns.m.set(name, def(`${c.name}.${name}`, (vm, args) => { arity(name, args.slice(1), 1, 1); return fn(vm, args[0], args[1]); }));
+};
+const NUMS = [T.int, T.float]; const SEQS = [T.str, T.list, T.tuple]; const BOXES = [T.dict, T.set, T.frozenset];
+for (const [n, op] of [['add', Bin.ADD], ['mul', Bin.MUL]] as const) operator2([...NUMS, ...SEQS], `__${n}__`, (vm, a, b) => ops.binary(vm, op, a, b));
+for (const [n, op] of [['sub', Bin.SUB], ['truediv', Bin.DIV], ['floordiv', Bin.FLOORDIV], ['mod', Bin.MOD], ['pow', Bin.POW]] as const) operator2(NUMS, `__${n}__`, (vm, a, b) => ops.binary(vm, op, a, b));
+for (const [n, op] of [['and', Bin.AND], ['or', Bin.OR], ['xor', Bin.XOR]] as const) operator2([T.int, T.set, T.frozenset], `__${n}__`, (vm, a, b) => ops.binary(vm, op, a, b));
+for (const [n, op] of [['lt', Cmp.LT], ['le', Cmp.LE], ['gt', Cmp.GT], ['ge', Cmp.GE]] as const) operator2([...NUMS, ...SEQS], `__${n}__`, (vm, a, b) => ops.compare(vm, op, a, b));
+operator2([...SEQS, ...BOXES, T.range], '__contains__', (vm, a, b) => ops.contains(vm, a, b));
+operator2([...SEQS, T.dict, T.range], '__getitem__', (vm, a, b) => ops.getItem(vm, a, b));
+for (const c of [...SEQS, ...BOXES, T.range]) {
+  c.ns.m.set('__len__', def(`${c.name}.__len__`, (vm, a) => BUILTINS.get('len')!.fn(vm, [a[0]], null)));
+  c.ns.m.set('__iter__', def(`${c.name}.__iter__`, (vm, a) => ops.getIter(vm, a[0])));
+}
 om('__str__', (vm, args) => ops.repr(vm, args[0]));
 om('__eq__', (_vm, args) => (args[0] === args[1] ? true : NOT_IMPLEMENTED));
 om('__hash__', (vm, args) => BUILTINS.get('hash')!.fn(vm, args, null));

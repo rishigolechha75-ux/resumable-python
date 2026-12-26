@@ -94,7 +94,7 @@ export function save(vm: VM, source: string): SnapshotDoc {
     if (o instanceof PyClass) return ['class', o.name, list(o.bases), enc(o.ns)];
     if (o instanceof PyNS) return ['ns', map(o.m)];
     if (o instanceof PyModule) return ['module', o.name, enc(o.ns)];
-    if (o instanceof PyRange) return ['range', o.start, o.stop, o.step];
+    if (o instanceof PyRange) return ['range', o.start, o.stop, o.step, o.bigStop === null ? null : String(o.bigStop)];
     if (o instanceof PySlice) return ['slice', enc(o.start), enc(o.stop), enc(o.step)];
     if (o instanceof PyDictView) return ['view', enc(o.d), o.kind];
     if (o instanceof PyExternal) return ['external', o.name];
@@ -172,7 +172,7 @@ function rebuild(doc: SnapshotDoc): VM {
       case 'class': return new PyClass(a, [], dummy);
       case 'ns': return new PyNS();
       case 'module': return new PyModule(a, dummy);
-      case 'range': return new PyRange(a, b, c);
+      case 'range': { const r = new PyRange(a, b, c); if (n[5]) r.bigStop = BigInt(n[5] as string); return r; }
       case 'slice': return new PySlice(null, null, null);
       case 'view': return new PyDictView(new PyDict(), b);
       case 'external': return new PyExternal(a);

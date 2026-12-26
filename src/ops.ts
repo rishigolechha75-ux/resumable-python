@@ -328,7 +328,7 @@ export function setOp(vm: VM, op: Bin, x: Table, y: Table): Table {
   const t = new Table();
   const copy = (from: Table, keep: (k: Key) => boolean) => from.keys.forEach((k, i) => { if (k !== undefined && keep(from.ckeys[i]!)) t.set(from.ckeys[i]!, k, null); });
   if (op === Bin.OR) { copy(x, () => true); copy(y, () => true); }
-  else if (op === Bin.AND) copy(x, (k) => y.has(k));
+  else if (op === Bin.AND) { const [small, large] = y.size > x.size ? [x, y] : [y, x]; copy(small, (k) => large.has(k)); } // CPython keeps the smaller side's elements
   else { copy(x, (k) => !y.has(k)); if (op === Bin.XOR) copy(y, (k) => !x.has(k)); }
   return t;
 }
@@ -382,7 +382,7 @@ export function repr(vm: VM, v: Value): string {
   if (v instanceof PyFunction) return `<function ${v.code.qualname} at ${addr(v)}>`;
   if (v instanceof PyBuiltin || v instanceof PyExternal) return `<built-in function ${v.name}>`;
   if (v instanceof PyMethod) return v.fn instanceof PyBuiltin ? `<built-in method ${v.fn.name} of ${typeName(v.self)} object at ${addr(v)}>` : `<bound method ${v.fn instanceof PyFunction ? v.fn.code.qualname : '?'} of ${repr(vm, v.self)}>`;
-  if (v instanceof PyRange) return v.step === 1 ? `range(${v.start}, ${v.stop})` : `range(${v.start}, ${v.stop}, ${v.step})`;
+  if (v instanceof PyRange) return `range(${v.start}, ${v.bigStop ?? v.stop}${v.step === 1 ? '' : `, ${v.step}`})`;
   if (v instanceof PySlice) return `slice(${repr(vm, v.start)}, ${repr(vm, v.stop)}, ${repr(vm, v.step)})`;
   if (v instanceof PyDictView) return `dict_${v.kind}([${join(vm, toArray(vm, v))}])`;
   if (v instanceof PyModule) return `<module '${v.name}' (built-in)>`;
@@ -593,7 +593,11 @@ export function sortBy<X>(vm: VM, items: X[], keys: Value[], reverse: boolean): 
 export function index(vm: VM, v: Value, what: string): number {
   if (typeof v === 'number') return v;
   if (typeof v === 'boolean') return v ? 1 : 0;
-  if (typeof v === 'bigint') throw err('IndexError', "cannot fit 'int' into an index-sized integer");
+  if (typeof v === 'bigint') {
+    // Beyond any real length but still a machine index: let the caller report "out of range".
+    if (v >= -(2n ** 63n) && v < 2n ** 63n) return v > 0n ? Number.MAX_SAFE_INTEGER : -Number.MAX_SAFE_INTEGER;
+    throw err('IndexError', "cannot fit 'int' into an index-sized integer");
+  }
   const r = callSpecial(vm, v, '__index__');
   if (typeof r === 'number') return r;
   throw err('TypeError', what);
@@ -799,7 +803,7 @@ export function findAttr(vm: VM, o: Value, name: string): Value | undefined {
     if (name === 'setter') return new PyMethod(o, vm.builtin('_property_setter'));
     if (name === 'getter') return new PyMethod(o, vm.builtin('_property_getter'));
   } else {
-    if (o instanceof PyRange || o instanceof PySlice) { if (name === 'start') return o.start; if (name === 'stop') return o.stop; if (name === 'step') return o.step; }
+    if (o instanceof PyRange || o instanceof PySlice) { if (name === 'start') return o.start; if (name === 'stop') return o instanceof PyRange ? (o.bigStop ?? o.stop) : o.stop; if (name === 'step') return o.step; }
     if (o instanceof PyDict && name === 'default_factory' && o.kind === 'defaultdict') return o.factory;
     if (o instanceof PyPattern && name === 'pattern') return o.source;
     if (o instanceof PyMatch) { if (name === 'string') return o.s; if (name === 're') return o.pat; }

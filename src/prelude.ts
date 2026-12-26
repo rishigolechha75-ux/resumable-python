@@ -512,11 +512,24 @@ def heapq_nsmallest(n, it, key=None):
     return sorted(it, key=key)[:max(n, 0)]
 
 def heapq_merge(*its, key=None, reverse=False):
-    out = []
-    for it in its:
-        out.extend(it)
-    for x in sorted(out, key=key, reverse=reverse):
-        yield x
+    rows = []
+    for it in [iter(i) for i in its]:
+        for v in it:
+            rows.append([v if key is None else key(v), v, it])
+            break
+    while rows:
+        best = 0
+        for i in range(1, len(rows)):
+            if (rows[best][0] < rows[i][0]) if reverse else (rows[i][0] < rows[best][0]):
+                best = i
+        row = rows[best]
+        yield row[1]
+        for v in row[2]:
+            row[0] = v if key is None else key(v)
+            row[1] = v
+            break
+        else:
+            del rows[best]
 
 def bisect_bisect_right(a, x, lo=0, hi=None, *, key=None):
     hi = len(a) if hi is None else hi
@@ -830,7 +843,10 @@ class _GenCtx:
         raise RuntimeError("generator didn't stop after throw()")
 
 def contextlib_contextmanager(f):
-    return lambda *a, **k: _GenCtx(f(*a, **k))
+    def make(*a, **k):
+        return _GenCtx(f(*a, **k))
+    make.__name__ = f.__name__
+    return make
 
 class contextlib_suppress:
     def __init__(self, *types):
