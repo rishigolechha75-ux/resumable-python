@@ -30,7 +30,7 @@ button.primary:hover { filter: brightness(1.08); background: var(--mark); }
 #gutter span { display: block; padding-right: 10px; }
 #gutter .on { background: var(--mark); color: var(--on-mark); }
 #gutter .via { background: var(--hit); color: var(--ink); }
-#source { border: 0; background: none; resize: none; padding-left: 10px; white-space: pre; overflow: hidden; outline-offset: -3px; }
+#source { border: 0; background: none; color: inherit; resize: none; padding-left: 10px; white-space: pre; overflow: hidden; outline-offset: -3px; }
 #ticks { height: 46px; display: flex; align-items: flex-end; gap: 1px; }
 #ticks i { flex: 1; min-width: 1px; background: var(--line); }
 #ticks i.past { background: var(--cool); }
