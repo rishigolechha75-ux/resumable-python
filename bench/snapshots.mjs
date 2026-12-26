@@ -49,4 +49,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   writeFileSync(`.cache/snapshots-${shard}.json`, JSON.stringify({ cuts, sets, failures }));
   for (const f of failures.slice(0, 6)) console.log(f.id, f.failure);
   console.log(shard, JSON.stringify(sets));
+  if (process.argv.includes('--strict') && failures.length) process.exitCode = 1;
 }

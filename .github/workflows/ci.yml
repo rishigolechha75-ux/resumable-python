@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+  against-cpython:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { PYTHON: python3 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci
+      - run: npm run build && mkdir -p .cache
+      - name: Fuzz with seeds that differ on every run
+        run: node bench/fuzz.mjs $((GITHUB_RUN_NUMBER * 10000 + 9000000)) 2000 .cache/fuzz-0.json --strict
+      - name: Save and restore every MBPP, HumanEval and generated program
+        run: node bench/snapshots.mjs 12 0 2 --strict

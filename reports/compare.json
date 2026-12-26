@@ -1,0 +1,115 @@
+{
+  "machine": "Apple M5, Node v22.18.0",
+  "monty": "1.7.0",
+  "runs": 15,
+  "coverage": {
+    "programs": 1138,
+    "ours": 1109,
+    "monty": 1076,
+    "onlyOurs": 39,
+    "onlyMonty": 6,
+    "montyCauses": {
+      "set-order": 16,
+      "unsupported": 44,
+      "other": 2
+    }
+  },
+  "speed": [
+    {
+      "program": "fib",
+      "cpythonMs": 4.032,
+      "montyMs": 8.984,
+      "oursMs": 21.34,
+      "oursFirstRunMs": 33.96
+    },
+    {
+      "program": "nbody",
+      "cpythonMs": 4.386,
+      "montyMs": 13.21,
+      "oursMs": 24.49,
+      "oursFirstRunMs": 36.74
+    },
+    {
+      "program": "objects",
+      "cpythonMs": 4.495,
+      "montyMs": 12.22,
+      "oursMs": 15.75,
+      "oursFirstRunMs": 42.81
+    },
+    {
+      "program": "queens",
+      "cpythonMs": 0.2658,
+      "montyMs": 0.8547,
+      "oursMs": 1.119,
+      "oursFirstRunMs": 5.337
+    },
+    {
+      "program": "sieve",
+      "cpythonMs": 6.911,
+      "montyMs": 17.87,
+      "oursMs": 24.26,
+      "oursFirstRunMs": 40.53
+    },
+    {
+      "program": "words",
+      "cpythonMs": 9.35,
+      "montyMs": 13.72,
+      "oursMs": 39.49,
+      "oursFirstRunMs": 71.69
+    }
+  ],
+  "ratios": {
+    "oursVsCpython": 4.316,
+    "oursVsMonty": 1.753,
+    "montyVsCpython": 2.462
+  },
+  "latency": {
+    "oursInProcessMs": 0.05358,
+    "montyPooledWorkerMs": 0.1193,
+    "newCpythonProcessMs": 9.904
+  },
+  "snapshots": [
+    {
+      "records": 10,
+      "ours": {
+        "jsonBytes": 1977,
+        "sealedBytes": 756,
+        "saveMs": 0.03787,
+        "restoreMs": 0.0685
+      },
+      "monty": {
+        "bytes": 4884,
+        "saveMs": 0.0225,
+        "restoreMs": 0.07517
+      }
+    },
+    {
+      "records": 1000,
+      "ours": {
+        "jsonBytes": 127773,
+        "sealedBytes": 18227,
+        "saveMs": 0.9022,
+        "restoreMs": 1.076
+      },
+      "monty": {
+        "bytes": 181535,
+        "saveMs": 0.3893,
+        "restoreMs": 0.665
+      }
+    },
+    {
+      "records": 10000,
+      "ours": {
+        "jsonBytes": 1330117,
+        "sealedBytes": 158696,
+        "saveMs": 9.89,
+        "restoreMs": 12.66
+      },
+      "monty": {
+        "bytes": 1801537,
+        "saveMs": 3.709,
+        "restoreMs": 5.951
+      }
+    }
+  ]
+}

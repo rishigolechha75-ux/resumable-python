@@ -2,8 +2,8 @@
   "summary": {
     "attacks": 64,
     "contained": 64,
-    "slowestMs": 469.4,
-    "largestExtraRssMB": 343,
+    "slowestMs": 519.1,
+    "largestExtraRssMB": 332,
     "limits": {
       "maxSteps": 10000000,
       "maxMemory": 67108864
@@ -13,7 +13,7 @@
     {
       "name": "infinite loop",
       "end": "steps",
-      "ms": 28.3,
+      "ms": 34.6,
       "steps": 10000001,
       "extraRssMB": 6,
       "ok": true
@@ -21,23 +21,23 @@
     {
       "name": "loop that swallows every exception",
       "end": "memory",
-      "ms": 128.6,
+      "ms": 147.8,
       "steps": 625010,
-      "extraRssMB": 343,
+      "extraRssMB": 332,
       "ok": true
     },
     {
       "name": "growing list",
       "end": "steps",
-      "ms": 92.8,
+      "ms": 85.8,
       "steps": 10000001,
-      "extraRssMB": 50,
+      "extraRssMB": 53,
       "ok": true
     },
     {
       "name": "growing list of strings",
       "end": "memory",
-      "ms": 177.6,
+      "ms": 193.8,
       "steps": 2194299,
       "extraRssMB": 68,
       "ok": true
@@ -53,9 +53,9 @@
     {
       "name": "doubling list",
       "end": "memory",
-      "ms": 146.6,
+      "ms": 151.3,
       "steps": 524450,
-      "extraRssMB": 315,
+      "extraRssMB": 226,
       "ok": true
     },
     {
@@ -63,13 +63,13 @@
       "end": "steps",
       "ms": 212.6,
       "steps": 10000001,
-      "extraRssMB": 155,
+      "extraRssMB": 158,
       "ok": true
     },
     {
       "name": "huge string repeat",
       "end": "memory",
-      "ms": 0.4,
+      "ms": 0.6,
       "steps": 5,
       "extraRssMB": 0,
       "ok": true
@@ -93,7 +93,7 @@
     {
       "name": "huge shift",
       "end": "OverflowError",
-      "ms": 0.4,
+      "ms": 0.5,
       "steps": 5,
       "extraRssMB": 0,
       "ok": true
@@ -101,7 +101,7 @@
     {
       "name": "repeated squaring",
       "end": "OverflowError",
-      "ms": 2.8,
+      "ms": 2.9,
       "steps": 107752,
       "extraRssMB": 1,
       "ok": true
@@ -109,15 +109,15 @@
     {
       "name": "division of large ints",
       "end": "steps",
-      "ms": 409.4,
+      "ms": 450.4,
       "steps": 10021378,
-      "extraRssMB": 8,
+      "extraRssMB": 9,
       "ok": true
     },
     {
       "name": "modular power of large ints",
       "end": "steps",
-      "ms": 433.1,
+      "ms": 479.9,
       "steps": 10025921,
       "extraRssMB": 5,
       "ok": true
@@ -125,7 +125,7 @@
     {
       "name": "int to string",
       "end": "ValueError",
-      "ms": 21.5,
+      "ms": 22.6,
       "steps": 260339,
       "extraRssMB": 2,
       "ok": true
@@ -133,7 +133,7 @@
     {
       "name": "int from string",
       "end": "ValueError",
-      "ms": 23.7,
+      "ms": 23.2,
       "steps": 78132,
       "extraRssMB": 20,
       "ok": true
@@ -149,7 +149,7 @@
     {
       "name": "sum of a huge range",
       "end": "memory",
-      "ms": 0.4,
+      "ms": 0.5,
       "steps": -90922489,
       "extraRssMB": 0,
       "ok": true
@@ -157,7 +157,7 @@
     {
       "name": "membership in a list",
       "end": "steps",
-      "ms": 42.7,
+      "ms": 51.4,
       "steps": 10000001,
       "extraRssMB": 2,
       "ok": true
@@ -165,23 +165,23 @@
     {
       "name": "infinite generator drained",
       "end": "steps",
-      "ms": 64.1,
+      "ms": 71.4,
       "steps": 10000001,
-      "extraRssMB": 29,
+      "extraRssMB": 30,
       "ok": true
     },
     {
       "name": "product of large pools",
       "end": "steps",
-      "ms": 85.3,
+      "ms": 91.4,
       "steps": 10000001,
-      "extraRssMB": 58,
+      "extraRssMB": 61,
       "ok": true
     },
     {
       "name": "sharing blow-up in repr",
       "end": "memory",
-      "ms": 221.9,
+      "ms": 242.7,
       "steps": 9252409,
       "extraRssMB": 81,
       "ok": true
@@ -189,23 +189,23 @@
     {
       "name": "sharing blow-up in ==",
       "end": "steps",
-      "ms": 106.8,
+      "ms": 122.2,
       "steps": 10000001,
-      "extraRssMB": 0,
+      "extraRssMB": 1,
       "ok": true
     },
     {
       "name": "sharing blow-up in hash",
       "end": "memory",
-      "ms": 83.4,
+      "ms": 86,
       "steps": 2280886,
-      "extraRssMB": 100,
+      "extraRssMB": 99,
       "ok": true
     },
     {
       "name": "sharing blow-up in json",
       "end": "steps",
-      "ms": 469.4,
+      "ms": 519.1,
       "steps": 10000001,
       "extraRssMB": 105,
       "ok": true
@@ -213,7 +213,7 @@
     {
       "name": "backtracking regex (a+)+$",
       "end": "steps",
-      "ms": 217.1,
+      "ms": 241.1,
       "steps": 10000031,
       "extraRssMB": 5,
       "ok": true
@@ -221,7 +221,7 @@
     {
       "name": "backtracking regex (a|aa)+$",
       "end": "steps",
-      "ms": 193.5,
+      "ms": 221.7,
       "steps": 10000031,
       "extraRssMB": 5,
       "ok": true
@@ -229,7 +229,7 @@
     {
       "name": "backtracking regex (.*)*x",
       "end": "steps",
-      "ms": 200.1,
+      "ms": 228,
       "steps": 10000004,
       "extraRssMB": 5,
       "ok": true
@@ -237,9 +237,9 @@
     {
       "name": "regex with nested counts",
       "end": "ValueError",
-      "ms": 1.8,
+      "ms": 2.6,
       "steps": 26,
-      "extraRssMB": 2,
+      "extraRssMB": 3,
       "ok": true
     },
     {
@@ -253,7 +253,7 @@
     {
       "name": "percent width",
       "end": "ValueError",
-      "ms": 0.6,
+      "ms": 0.5,
       "steps": 3,
       "extraRssMB": 0,
       "ok": true
@@ -269,7 +269,7 @@
     {
       "name": "replace blow-up",
       "end": "memory",
-      "ms": 9.1,
+      "ms": 9.9,
       "steps": 171887,
       "extraRssMB": 16,
       "ok": true
@@ -285,9 +285,9 @@
     {
       "name": "output flood",
       "end": "output",
-      "ms": 1.5,
+      "ms": 1.6,
       "steps": 81742,
-      "extraRssMB": 1,
+      "extraRssMB": 2,
       "ok": true
     },
     {
@@ -309,7 +309,7 @@
     {
       "name": "recursion through __repr__",
       "end": "RecursionError",
-      "ms": 1.1,
+      "ms": 1.2,
       "steps": 255,
       "extraRssMB": 1,
       "ok": true
@@ -317,15 +317,15 @@
     {
       "name": "exponential try/finally recursion",
       "end": "memory",
-      "ms": 265.6,
+      "ms": 288.9,
       "steps": 1209119,
-      "extraRssMB": 190,
+      "extraRssMB": 191,
       "ok": true
     },
     {
       "name": "endless __lt__ in sort",
       "end": "steps",
-      "ms": 30.9,
+      "ms": 35.2,
       "steps": 10000001,
       "extraRssMB": 7,
       "ok": true
@@ -333,23 +333,23 @@
     {
       "name": "deeply nested list compared",
       "end": "RecursionError",
-      "ms": 33.7,
+      "ms": 36,
       "steps": 900215,
-      "extraRssMB": 28,
+      "extraRssMB": 30,
       "ok": true
     },
     {
       "name": "deeply nested list printed",
       "end": "RecursionError",
-      "ms": 20.3,
+      "ms": 22.8,
       "steps": 600213,
-      "extraRssMB": 13,
+      "extraRssMB": 15,
       "ok": true
     },
     {
       "name": "deep parentheses",
       "end": "SyntaxError",
-      "ms": 0.1,
+      "ms": 0.2,
       "steps": 0,
       "extraRssMB": 0,
       "ok": true
@@ -357,15 +357,15 @@
     {
       "name": "deep unary operators",
       "end": "SyntaxError",
-      "ms": 8.7,
+      "ms": 10.8,
       "steps": 0,
-      "extraRssMB": 5,
+      "extraRssMB": 8,
       "ok": true
     },
     {
       "name": "long operator chain",
       "end": "SyntaxError",
-      "ms": 85.5,
+      "ms": 88,
       "steps": 0,
       "extraRssMB": 88,
       "ok": true
@@ -373,15 +373,15 @@
     {
       "name": "nested finally code blow-up",
       "end": "SyntaxError",
-      "ms": 50.4,
+      "ms": 57.1,
       "steps": 0,
-      "extraRssMB": 92,
+      "extraRssMB": 91,
       "ok": true
     },
     {
       "name": "class graph to subclasses",
       "end": "AttributeError",
-      "ms": 0.5,
+      "ms": 0.6,
       "steps": 3,
       "extraRssMB": 0,
       "ok": true
@@ -389,7 +389,7 @@
     {
       "name": "function globals",
       "end": "AttributeError",
-      "ms": 0.6,
+      "ms": 0.4,
       "steps": 3,
       "extraRssMB": 0,
       "ok": true
@@ -437,7 +437,7 @@
     {
       "name": "JS constructor through format",
       "end": "AttributeError",
-      "ms": 0.5,
+      "ms": 0.6,
       "steps": 4,
       "extraRssMB": 0,
       "ok": true
@@ -469,7 +469,7 @@
     {
       "name": "eval",
       "end": "NameError",
-      "ms": 0.2,
+      "ms": 0.3,
       "steps": 1,
       "extraRssMB": 0,
       "ok": true
@@ -493,7 +493,7 @@
     {
       "name": "__builtins__",
       "end": "NameError",
-      "ms": 0.3,
+      "ms": 0.2,
       "steps": 1,
       "extraRssMB": 0,
       "ok": true

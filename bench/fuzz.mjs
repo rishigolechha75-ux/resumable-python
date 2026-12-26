@@ -264,4 +264,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const summary = { from, programs: count, identical: same, skippedAsTooSlowInCPython: skipped, skippedAtIntegerSizeCap: capped, mismatched: bad.length, endedWithException: raised, outputBytesCompared: bytes };
   if (out) writeFileSync(out, JSON.stringify({ ...summary, mismatches: bad.map((b) => ({ id: b.id, here: b.x.err, cpython: b.y.err })) }));
   console.log(summary);
+  if (process.argv.includes('--strict') && bad.length) process.exitCode = 1;
 }
