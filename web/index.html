@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>resumable-python</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>resumable-python</h1>
+  <p>Every tick on the strip is a complete saved copy of the running program. Pick one and continue from it.</p>
+</header>
+<main>
+  <section class="code" aria-label="Program">
+    <div class="bar">
+      <label>Example <select id="example"></select></label>
+      <button id="run" class="primary">Run</button>
+    </div>
+    <div class="editor"><pre id="gutter" aria-hidden="true"></pre><textarea id="source" spellcheck="false" aria-label="Python source"></textarea></div>
+  </section>
+  <section class="state" aria-label="Program state">
+    <div class="strip">
+      <div id="ticks" aria-hidden="true"></div>
+      <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Position in the run">
+      <div class="facts"><span id="where">not started</span><span id="size"></span></div>
+      <div class="bar"><button id="back">Back</button><button id="fwd">Forward</button><button id="resume">Continue from here</button></div>
+    </div>
+    <div id="verdict" role="status"></div>
+    <form id="call" hidden>
+      <p>Waiting for <code id="callname"></code></p>
+      <label>Return value (JSON) <input id="reply" value="true" autocomplete="off"></label>
+      <button class="primary">Return it</button><button type="button" id="refuse">Raise an error</button>
+    </form>
+    <h2>Call stack</h2>
+    <div id="frames"></div>
+    <h2>Output</h2>
+    <pre id="output"></pre>
+  </section>
+</main>
+<script type="module" src="build/main.js"></script>
+</body>
+</html>
