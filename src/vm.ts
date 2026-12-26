@@ -342,6 +342,7 @@ export class VM {
       const f = this.frames[this.frames.length - 1];
       const seen = e.tb[e.tb.length - 1];
       if (e.tb.length < 64 && !this.isPrelude(f.code) && !(seen && seen[2] === this.frames.length && seen[0] === f.code.name)) {
+        this.allocated += 64;
         e.tb.push([f.code.name, f.code.lines[Math.max(0, f.pc - 2) >> 1] ?? 0, this.frames.length]);
       }
       const b = f.blocks.pop();
@@ -582,19 +583,19 @@ export class VM {
         case Op.JUMP_IF_FALSE_OR_POP: if (!ops.truth(this, stack[stack.length - 1])) f.pc = arg; else stack.pop(); continue;
         case Op.JUMP_IF_TRUE_OR_POP: if (ops.truth(this, stack[stack.length - 1])) f.pc = arg; else stack.pop(); continue;
 
-        case Op.BUILD_TUPLE: this.alloc(48 + arg * 8); stack.push(new PyTuple(arg ? stack.splice(stack.length - arg, arg) : [])); continue;
-        case Op.BUILD_LIST: this.alloc(56 + arg * 8); stack.push(new PyList(arg ? stack.splice(stack.length - arg, arg) : [])); continue;
+        case Op.BUILD_TUPLE: this.alloc(48 + arg * 8); stack.push(new PyTuple(popN(stack, arg))); continue;
+        case Op.BUILD_LIST: this.alloc(56 + arg * 8); stack.push(new PyList(popN(stack, arg))); continue;
         case Op.BUILD_SET: {
           this.alloc(120 + arg * 24);
           const s = new PySet();
-          for (const v of stack.splice(stack.length - arg, arg)) s.t.set(ops.hashKey(this, v), v, null);
+          for (const v of popN(stack, arg)) s.t.set(ops.hashKey(this, v), v, null);
           stack.push(s);
           continue;
         }
         case Op.BUILD_MAP: {
           this.alloc(120 + arg * 40);
           const d = new PyDict();
-          const kv = stack.splice(stack.length - arg * 2, arg * 2);
+          const kv = popN(stack, arg * 2);
           for (let i = 0; i < kv.length; i += 2) d.t.set(ops.hashKey(this, kv[i]), kv[i], kv[i + 1]);
           stack.push(d);
           continue;
@@ -645,7 +646,7 @@ export class VM {
           stack.push(this.format(v, spec));
           continue;
         }
-        case Op.BUILD_STRING: { const s = stack.splice(stack.length - arg, arg).join(''); this.alloc(24 + s.length); this.charge(s.length >> 8); stack.push(s); continue; }
+        case Op.BUILD_STRING: { const s = popN(stack, arg).join(''); this.alloc(24 + s.length); this.charge(s.length >> 8); stack.push(s); continue; }
         case Op.UNPACK: {
           const v = stack.pop()!;
           if (!(v instanceof PyTuple || v instanceof PyList) && !ops.isIterable(v)) throw err('TypeError', `cannot unpack non-iterable ${typeName(v)} object`);
@@ -708,7 +709,7 @@ export class VM {
         }
 
         case Op.CALL: {
-          const args = arg ? stack.splice(stack.length - arg, arg) : [];
+          const args = popN(stack, arg);
           r = this.call(stack.pop()!, args, null);
           if (r !== PUSHED) { stack.push(r); continue; }
           if (this.pending) return undefined;
@@ -717,9 +718,9 @@ export class VM {
         case Op.CALL_METHOD: {
           const fn = stack[stack.length - arg - 2];
           let args: Value[];
-          if (fn === NO_SELF) { args = arg ? stack.splice(stack.length - arg, arg) : []; const g = stack.pop()!; stack.pop(); r = this.call(g, args, null); }
+          if (fn === NO_SELF) { args = popN(stack, arg); const g = stack.pop()!; stack.pop(); r = this.call(g, args, null); }
           else {
-            args = stack.splice(stack.length - arg - 1, arg + 1);
+            args = popN(stack, arg + 1);
             stack.pop();
             r = fn instanceof PyFunction ? this.pushFunction(fn, args, null) : this.callBuiltin(fn as PyBuiltin, args, null);
           }
@@ -729,7 +730,7 @@ export class VM {
         }
         case Op.CALL_KW: {
           const names = (stack.pop() as PyTuple).items as string[];
-          const args = stack.splice(stack.length - arg, arg);
+          const args = popN(stack, arg);
           const kw = new Map<string, Value>();
           const vals = args.splice(arg - names.length);
           names.forEach((n, i) => kw.set(n, vals[i]));
@@ -966,6 +967,19 @@ export class VM {
     if (spec === '') return ops.str(this, v);
     return formatValue(this, v, spec);
   }
+}
+
+/** Removes the top n values, in push order. Cheaper than Array.splice for the small n of most calls. */
+function popN(stack: Value[], n: number): Value[] {
+  switch (n) {
+    case 0: return [];
+    case 1: return [stack.pop()!];
+    case 2: { const b = stack.pop()!; return [stack.pop()!, b]; }
+    case 3: { const c = stack.pop()!; const b = stack.pop()!; return [stack.pop()!, b, c]; }
+  }
+  const out = stack.slice(stack.length - n);
+  stack.length -= n;
+  return out;
 }
 
 const UNSUPPORTED_DUNDERS = ['__new__', '__setattr__', '__delattr__', '__getattribute__', '__init_subclass__', '__class_getitem__', '__set_name__'];

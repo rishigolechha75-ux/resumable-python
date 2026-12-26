@@ -1,0 +1,526 @@
+{
+  "summary": {
+    "attacks": 64,
+    "contained": 64,
+    "slowestMs": 469.4,
+    "largestExtraRssMB": 343,
+    "limits": {
+      "maxSteps": 10000000,
+      "maxMemory": 67108864
+    }
+  },
+  "rows": [
+    {
+      "name": "infinite loop",
+      "end": "steps",
+      "ms": 28.3,
+      "steps": 10000001,
+      "extraRssMB": 6,
+      "ok": true
+    },
+    {
+      "name": "loop that swallows every exception",
+      "end": "memory",
+      "ms": 128.6,
+      "steps": 625010,
+      "extraRssMB": 343,
+      "ok": true
+    },
+    {
+      "name": "growing list",
+      "end": "steps",
+      "ms": 92.8,
+      "steps": 10000001,
+      "extraRssMB": 50,
+      "ok": true
+    },
+    {
+      "name": "growing list of strings",
+      "end": "memory",
+      "ms": 177.6,
+      "steps": 2194299,
+      "extraRssMB": 68,
+      "ok": true
+    },
+    {
+      "name": "doubling string",
+      "end": "memory",
+      "ms": 0.5,
+      "steps": 524470,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "doubling list",
+      "end": "memory",
+      "ms": 146.6,
+      "steps": 524450,
+      "extraRssMB": 315,
+      "ok": true
+    },
+    {
+      "name": "doubling dict entries",
+      "end": "steps",
+      "ms": 212.6,
+      "steps": 10000001,
+      "extraRssMB": 155,
+      "ok": true
+    },
+    {
+      "name": "huge string repeat",
+      "end": "memory",
+      "ms": 0.4,
+      "steps": 5,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "huge list repeat",
+      "end": "memory",
+      "ms": 0.4,
+      "steps": 6,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "huge power",
+      "end": "OverflowError",
+      "ms": 0.5,
+      "steps": 5,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "huge shift",
+      "end": "OverflowError",
+      "ms": 0.4,
+      "steps": 5,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "repeated squaring",
+      "end": "OverflowError",
+      "ms": 2.8,
+      "steps": 107752,
+      "extraRssMB": 1,
+      "ok": true
+    },
+    {
+      "name": "division of large ints",
+      "end": "steps",
+      "ms": 409.4,
+      "steps": 10021378,
+      "extraRssMB": 8,
+      "ok": true
+    },
+    {
+      "name": "modular power of large ints",
+      "end": "steps",
+      "ms": 433.1,
+      "steps": 10025921,
+      "extraRssMB": 5,
+      "ok": true
+    },
+    {
+      "name": "int to string",
+      "end": "ValueError",
+      "ms": 21.5,
+      "steps": 260339,
+      "extraRssMB": 2,
+      "ok": true
+    },
+    {
+      "name": "int from string",
+      "end": "ValueError",
+      "ms": 23.7,
+      "steps": 78132,
+      "extraRssMB": 20,
+      "ok": true
+    },
+    {
+      "name": "list of a huge range",
+      "end": "steps",
+      "ms": 0.4,
+      "steps": 125000007,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "sum of a huge range",
+      "end": "memory",
+      "ms": 0.4,
+      "steps": -90922489,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "membership in a list",
+      "end": "steps",
+      "ms": 42.7,
+      "steps": 10000001,
+      "extraRssMB": 2,
+      "ok": true
+    },
+    {
+      "name": "infinite generator drained",
+      "end": "steps",
+      "ms": 64.1,
+      "steps": 10000001,
+      "extraRssMB": 29,
+      "ok": true
+    },
+    {
+      "name": "product of large pools",
+      "end": "steps",
+      "ms": 85.3,
+      "steps": 10000001,
+      "extraRssMB": 58,
+      "ok": true
+    },
+    {
+      "name": "sharing blow-up in repr",
+      "end": "memory",
+      "ms": 221.9,
+      "steps": 9252409,
+      "extraRssMB": 81,
+      "ok": true
+    },
+    {
+      "name": "sharing blow-up in ==",
+      "end": "steps",
+      "ms": 106.8,
+      "steps": 10000001,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "sharing blow-up in hash",
+      "end": "memory",
+      "ms": 83.4,
+      "steps": 2280886,
+      "extraRssMB": 100,
+      "ok": true
+    },
+    {
+      "name": "sharing blow-up in json",
+      "end": "steps",
+      "ms": 469.4,
+      "steps": 10000001,
+      "extraRssMB": 105,
+      "ok": true
+    },
+    {
+      "name": "backtracking regex (a+)+$",
+      "end": "steps",
+      "ms": 217.1,
+      "steps": 10000031,
+      "extraRssMB": 5,
+      "ok": true
+    },
+    {
+      "name": "backtracking regex (a|aa)+$",
+      "end": "steps",
+      "ms": 193.5,
+      "steps": 10000031,
+      "extraRssMB": 5,
+      "ok": true
+    },
+    {
+      "name": "backtracking regex (.*)*x",
+      "end": "steps",
+      "ms": 200.1,
+      "steps": 10000004,
+      "extraRssMB": 5,
+      "ok": true
+    },
+    {
+      "name": "regex with nested counts",
+      "end": "ValueError",
+      "ms": 1.8,
+      "steps": 26,
+      "extraRssMB": 2,
+      "ok": true
+    },
+    {
+      "name": "format width",
+      "end": "ValueError",
+      "ms": 0.5,
+      "steps": 4,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "percent width",
+      "end": "ValueError",
+      "ms": 0.6,
+      "steps": 3,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "join blow-up",
+      "end": "steps",
+      "ms": 3,
+      "steps": 38090708,
+      "extraRssMB": 5,
+      "ok": true
+    },
+    {
+      "name": "replace blow-up",
+      "end": "memory",
+      "ms": 9.1,
+      "steps": 171887,
+      "extraRssMB": 16,
+      "ok": true
+    },
+    {
+      "name": "translate blow-up",
+      "end": "memory",
+      "ms": 0.8,
+      "steps": 104701,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "output flood",
+      "end": "output",
+      "ms": 1.5,
+      "steps": 81742,
+      "extraRssMB": 1,
+      "ok": true
+    },
+    {
+      "name": "infinite recursion",
+      "end": "RecursionError",
+      "ms": 0.8,
+      "steps": 2003,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "recursion through __eq__",
+      "end": "RecursionError",
+      "ms": 0.9,
+      "steps": 316,
+      "extraRssMB": 1,
+      "ok": true
+    },
+    {
+      "name": "recursion through __repr__",
+      "end": "RecursionError",
+      "ms": 1.1,
+      "steps": 255,
+      "extraRssMB": 1,
+      "ok": true
+    },
+    {
+      "name": "exponential try/finally recursion",
+      "end": "memory",
+      "ms": 265.6,
+      "steps": 1209119,
+      "extraRssMB": 190,
+      "ok": true
+    },
+    {
+      "name": "endless __lt__ in sort",
+      "end": "steps",
+      "ms": 30.9,
+      "steps": 10000001,
+      "extraRssMB": 7,
+      "ok": true
+    },
+    {
+      "name": "deeply nested list compared",
+      "end": "RecursionError",
+      "ms": 33.7,
+      "steps": 900215,
+      "extraRssMB": 28,
+      "ok": true
+    },
+    {
+      "name": "deeply nested list printed",
+      "end": "RecursionError",
+      "ms": 20.3,
+      "steps": 600213,
+      "extraRssMB": 13,
+      "ok": true
+    },
+    {
+      "name": "deep parentheses",
+      "end": "SyntaxError",
+      "ms": 0.1,
+      "steps": 0,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "deep unary operators",
+      "end": "SyntaxError",
+      "ms": 8.7,
+      "steps": 0,
+      "extraRssMB": 5,
+      "ok": true
+    },
+    {
+      "name": "long operator chain",
+      "end": "SyntaxError",
+      "ms": 85.5,
+      "steps": 0,
+      "extraRssMB": 88,
+      "ok": true
+    },
+    {
+      "name": "nested finally code blow-up",
+      "end": "SyntaxError",
+      "ms": 50.4,
+      "steps": 0,
+      "extraRssMB": 92,
+      "ok": true
+    },
+    {
+      "name": "class graph to subclasses",
+      "end": "AttributeError",
+      "ms": 0.5,
+      "steps": 3,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "function globals",
+      "end": "AttributeError",
+      "ms": 0.6,
+      "steps": 3,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "code object",
+      "end": "AttributeError",
+      "ms": 0.4,
+      "steps": 3,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "generator frame",
+      "end": "AttributeError",
+      "ms": 0.6,
+      "steps": 6,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "traceback frames",
+      "end": "AttributeError",
+      "ms": 0.6,
+      "steps": 10,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "JS prototype by attribute",
+      "end": "AttributeError",
+      "ms": 0.4,
+      "steps": 2,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "JS constructor by attribute",
+      "end": "AttributeError",
+      "ms": 0.4,
+      "steps": 4,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "JS constructor through format",
+      "end": "AttributeError",
+      "ms": 0.5,
+      "steps": 4,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "JS names in an instance",
+      "end": "AttributeError",
+      "ms": 0.6,
+      "steps": 27,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "JS names as dict keys",
+      "end": "KeyError",
+      "ms": 0.7,
+      "steps": 21,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "import os",
+      "end": "ModuleNotFoundError",
+      "ms": 0.3,
+      "steps": 1,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "eval",
+      "end": "NameError",
+      "ms": 0.2,
+      "steps": 1,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "open",
+      "end": "NameError",
+      "ms": 0.3,
+      "steps": 1,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "__import__",
+      "end": "NameError",
+      "ms": 0.3,
+      "steps": 1,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "__builtins__",
+      "end": "NameError",
+      "ms": 0.3,
+      "steps": 1,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "patching a shared class",
+      "end": "TypeError",
+      "ms": 0.3,
+      "steps": 3,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "patching a shared module",
+      "end": "AttributeError",
+      "ms": 0.3,
+      "steps": 5,
+      "extraRssMB": 0,
+      "ok": true
+    },
+    {
+      "name": "patching a library function",
+      "end": "AttributeError",
+      "ms": 0.4,
+      "steps": 6,
+      "extraRssMB": 0,
+      "ok": true
+    }
+  ]
+}

@@ -69,6 +69,7 @@ export function hashKey(vm: VM, v: Value, depth = 0): Key {
     let s = '\0t';
     for (const x of v.items) s += encode(hashKey(vm, x, depth + 1));
     vm.charge(s.length >> 6);
+    vm.alloc(s.length);
     return s + ')';
   }
   if (v instanceof PySet && v.frozen) {
@@ -326,8 +327,13 @@ export function setOp(vm: VM, op: Bin, x: Table, y: Table): Table {
   vm.charge(x.size + y.size);
   vm.alloc((x.size + y.size) * 24);
   const t = new Table();
-  const copy = (from: Table, keep: (k: Key) => boolean) => from.keys.forEach((k, i) => { if (k !== undefined && keep(from.ckeys[i]!)) t.set(from.ckeys[i]!, k, null); });
-  if (op === Bin.OR) { copy(x, () => true); copy(y, () => true); }
+  const copy = (from: Table, keep: ((k: Key) => boolean) | null) => {
+    for (let i = 0; i < from.keys.length; i++) {
+      const k = from.keys[i];
+      if (k !== undefined && (keep === null || keep(from.ckeys[i]!))) t.set(from.ckeys[i]!, k, null);
+    }
+  };
+  if (op === Bin.OR) { copy(x, null); copy(y, null); }
   else if (op === Bin.AND) { const [small, large] = y.size > x.size ? [x, y] : [y, x]; copy(small, (k) => large.has(k)); } // CPython keeps the smaller side's elements
   else { copy(x, (k) => !y.has(k)); if (op === Bin.XOR) copy(y, (k) => !x.has(k)); }
   return t;

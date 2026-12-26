@@ -45,6 +45,7 @@ export function children(o: PyObj, visit: (v: Value | undefined) => void) {
 function ownSize(o: PyObj): number {
   if (o instanceof PyList || o instanceof PyTuple) return 56 + o.items.length * 8;
   if (o instanceof PyDict || o instanceof PySet) return 120 + o.t.keys.length * 32;
+  if (o instanceof PyException) return 200 + o.attrs.size * 48 + o.tb.length * 64;
   if (o instanceof PyInstance) return 96 + o.attrs.size * 48;
   if (o instanceof PyNS) return 64 + o.m.size * 48;
   if (o instanceof Frame) return 200 + (o.locals.length + o.stack.length) * 8;
