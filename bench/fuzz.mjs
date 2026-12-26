@@ -176,6 +176,13 @@ export function generate(seed) {
         emit(`print([q for _, q in zip(range(12), ${g}(${int(0)}))])`);
         return;
       }
+      case 26: if (r() < 0.6) { // iterate a dict that has a hole where its first key was
+        const v = pick(vars.dict); const q = pick(vars.str);
+        emit(`${v}['t'] = 0; ${v}['u'] = 1; ${v}.pop(next(iter(${v})))`);
+        emit(`for ${q} in ${pick([v, `${v}.keys()`])}:`);
+        block(() => { emit('tick()'); emit(`print(${q}, ${v}[${q}], len(${v}))`); });
+        return;
+      } // otherwise fall through
       default: emit(`print(sorted({${int(1)}, ${int(1)}, ${int(1)}} ${pick(['|', '&', '-', '^'])} set(${list(1)})))`);
     }
   }
@@ -234,6 +241,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const { cpython } = await import('./run_cpython.mjs');
   const { runHere, mask } = await import('./conformance.mjs');
   const { writeFileSync } = await import('node:fs');
+  const out = process.argv[4];
   const from = Number(process.argv[2] ?? 0); const count = Number(process.argv[3] ?? 2000);
   const jobs = Array.from({ length: count }, (_, i) => ({ id: `s${from + i}`, src: generate(from + i) }));
   const ref = await cpython(jobs);
@@ -245,7 +253,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (y.err) raised++;
     bytes += y.out.length;
     // A program that meets the documented integer-size cap legitimately diverges from there on.
-    if (/sandbox limit/.test(x.out + x.err)) { capped++; continue; }
+    if (x.capped) { capped++; continue; }
     if (mask(x.out) === mask(y.out) && mask(x.err) === mask(y.err)) same++; else bad.push({ id: j.id, x, y });
   }
   for (const { id, x, y } of bad.slice(0, Number(process.env.SHOW ?? 10))) {
@@ -254,6 +262,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`${id}: line ${i}\n  here:    ${JSON.stringify(a[i])} ${x.err}\n  cpython: ${JSON.stringify(b[i])} ${y.err}`);
   }
   const summary = { from, programs: count, identical: same, skippedAsTooSlowInCPython: skipped, skippedAtIntegerSizeCap: capped, mismatched: bad.length, endedWithException: raised, outputBytesCompared: bytes };
-  if (process.argv.includes('--save')) writeFileSync('reports/fuzz.json', JSON.stringify(summary, null, 2) + '\n');
+  if (out) writeFileSync(out, JSON.stringify({ ...summary, mismatches: bad.map((b) => ({ id: b.id, here: b.x.err, cpython: b.y.err })) }));
   console.log(summary);
 }

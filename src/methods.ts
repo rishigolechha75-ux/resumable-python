@@ -30,11 +30,13 @@ function sm(name: string, fn: (vm: VM, s: string, args: Value[], kw: Map<string,
 }
 const made = (vm: VM, s: string) => { vm.alloc(24 + s.length); return s; };
 
+/** Title case of one character: like upper case, except that expansions such as ß keep only their first letter capital. */
+const titleChar = (c: string) => { const u = c.toUpperCase(); return u.length > c.length ? u[0] + u.slice(1).toLowerCase() : u; };
 sm('upper', (vm, s) => made(vm, s.toUpperCase()));
 sm('lower', (vm, s) => made(vm, s.toLowerCase()));
 sm('casefold', (vm, s) => made(vm, s.toLowerCase().replace(/ß/g, 'ss')));
-sm('capitalize', (vm, s) => { const c = Array.from(s.slice(0, 2))[0] ?? ''; return made(vm, c.toUpperCase() + s.slice(c.length).toLowerCase()); });
-sm('title', (vm, s) => made(vm, s.replace(/\p{L}+/gu, (w) => { const c = Array.from(w)[0]; return c.toUpperCase() + w.slice(c.length).toLowerCase(); })));
+sm('capitalize', (vm, s) => { const c = Array.from(s.slice(0, 2))[0] ?? ''; return made(vm, titleChar(c) + s.slice(c.length).toLowerCase()); });
+sm('title', (vm, s) => made(vm, s.replace(/\p{L}+/gu, (w) => { const c = Array.from(w)[0]; return titleChar(c) + w.slice(c.length).toLowerCase(); })));
 sm('swapcase', (vm, s) => made(vm, s.replace(/\p{L}/gu, (c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()))));
 
 const WS = /\s|[\x1c-\x1f]/;

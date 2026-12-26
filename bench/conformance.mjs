@@ -6,8 +6,9 @@ import { cpython } from './run_cpython.mjs';
 
 export function runHere(src) {
   try {
-    const r = Sandbox.create(src).run();
-    return { out: r.output, err: r.status === 'error' ? `${r.error.type}: ${r.error.message}` : r.status === 'limit' ? `limit: ${r.message}` : null };
+    const sb = Sandbox.create(src);
+    const r = sb.run();
+    return { capped: sb.vm.intCapHits > 0, out: r.output, err: r.status === 'error' ? `${r.error.type}: ${r.error.message}` : r.status === 'limit' ? `limit: ${r.message}` : null };
   } catch (e) {
     if (e instanceof PySyntaxError) return { out: '', err: `SyntaxError: ${e.message}` };
     return { out: '', err: `CRASH: ${e.stack}` };

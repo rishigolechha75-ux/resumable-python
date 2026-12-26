@@ -52,6 +52,8 @@ export class VM {
   result: Value = null;
   done = false;
   reprStack: Value[] = [];
+  /** Times an integer was refused for its size. Lets the fuzzer tell this documented deviation from a bug. */
+  intCapHits = 0;
 
   /** Steps left before the loop must take the slow path. */
   fuel = 0;

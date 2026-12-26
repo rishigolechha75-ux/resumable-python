@@ -1,0 +1,78 @@
+{
+  "planted": 12,
+  "detected": 12,
+  "rows": [
+    {
+      "name": "block handlers lose their stack depth",
+      "detected": true,
+      "failingPrograms": 17,
+      "programs": 330
+    },
+    {
+      "name": "exceptions being handled are dropped",
+      "detected": true,
+      "failingPrograms": 149,
+      "programs": 330
+    },
+    {
+      "name": "iterator positions reset",
+      "detected": true,
+      "failingPrograms": 272,
+      "programs": 330
+    },
+    {
+      "name": "generator forgets it was started",
+      "detected": true,
+      "failingPrograms": 192,
+      "programs": 330
+    },
+    {
+      "name": "floats are stored in single precision",
+      "detected": true,
+      "failingPrograms": 49,
+      "programs": 330
+    },
+    {
+      "name": "shared sets are copied",
+      "detected": true,
+      "failingPrograms": 1,
+      "programs": 330
+    },
+    {
+      "name": "exception context is lost",
+      "detected": true,
+      "failingPrograms": 4,
+      "programs": 330
+    },
+    {
+      "name": "defining class of methods is lost",
+      "detected": true,
+      "failingPrograms": 188,
+      "programs": 330
+    },
+    {
+      "name": "frame return target is lost",
+      "detected": true,
+      "failingPrograms": 193,
+      "programs": 330
+    },
+    {
+      "name": "allocation counter is not carried over",
+      "detected": true,
+      "failingPrograms": 329,
+      "programs": 330
+    },
+    {
+      "name": "step counter is not carried over",
+      "detected": true,
+      "failingPrograms": 329,
+      "programs": 330
+    },
+    {
+      "name": "deleted dict slots are squeezed out",
+      "detected": true,
+      "failingPrograms": 48,
+      "programs": 330
+    }
+  ]
+}

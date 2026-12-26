@@ -1,0 +1,10 @@
+{
+  "programs": 21000,
+  "identical": 20848,
+  "skippedAsTooSlowInCPython": 0,
+  "skippedAtIntegerSizeCap": 152,
+  "mismatched": 0,
+  "endedWithException": 9482,
+  "outputBytesCompared": 38925322,
+  "mismatches": []
+}

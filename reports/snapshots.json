@@ -1,0 +1,26 @@
+{
+  "snapshotsPerProgram": 40,
+  "total": {
+    "programs": 2638,
+    "snapshots": 100513,
+    "failures": 0
+  },
+  "sets": {
+    "mbpp": {
+      "programs": 974,
+      "snapshots": 39406,
+      "failures": 0
+    },
+    "humaneval": {
+      "programs": 164,
+      "snapshots": 6844,
+      "failures": 0
+    },
+    "fuzz": {
+      "programs": 1500,
+      "snapshots": 54263,
+      "failures": 0
+    }
+  },
+  "failures": []
+}

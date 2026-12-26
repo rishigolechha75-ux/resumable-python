@@ -30,7 +30,10 @@ for line in sys.stdin:
             exec(compile(job["src"], "<program>", "exec"), {"__name__": "__main__"})
     except BaseException as e:
         # SyntaxError appends "(file, line n)" to its text; compare the message alone.
-        text = e.msg if isinstance(e, SyntaxError) else str(e)
+        try:
+            text = e.msg if isinstance(e, SyntaxError) else str(e)
+        except ValueError:  # an argument was an int too long to print
+            text = "<error while formatting exception>"
         err = f"{type(e).__name__}: {text}"
     signal.alarm(0)
     ms = (time.perf_counter() - t) * 1000

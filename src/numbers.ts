@@ -24,13 +24,13 @@ function big(vm: VM, r: bigint): Int {
   const n = norm(r);
   if (typeof n === 'bigint') {
     const bits = bitLength(n);
-    if (bits > MAX_INT_BITS) tooBig();
+    if (bits > MAX_INT_BITS) tooBig(vm);
     vm.charge(bits >> 8);
     vm.alloc(16 + (bits >> 3));
   }
   return n;
 }
-function tooBig(): never { throw err('OverflowError', `integer exceeds the sandbox limit of ${MAX_INT_BITS} bits`); }
+function tooBig(vm: VM): never { vm.intCapHits++; throw err('OverflowError', `integer exceeds the sandbox limit of ${MAX_INT_BITS} bits`); }
 
 export function toFloat(v: Int): number {
   const n = Number(v);
@@ -49,7 +49,7 @@ export function sub(vm: VM, a: Int, b: Int): Int {
 export function mul(vm: VM, a: Int, b: Int): Int {
   if (typeof a === 'number' && typeof b === 'number') { const r = a * b; if (Number.isSafeInteger(r)) return r + 0; }
   const x = bitLength(a); const y = bitLength(b);
-  if (x + y > MAX_INT_BITS + 64) tooBig();
+  if (x + y > MAX_INT_BITS + 64) tooBig(vm);
   vm.charge(Math.floor(((x >> 6) * Math.sqrt(y >> 6)) / 8));
   return big(vm, BigInt(a) * BigInt(b));
 }
@@ -134,7 +134,7 @@ export function powInt(vm: VM, a: Int, b: Int, m?: Int): Int {
   }
   if (a === 0 || a === 1) return b === 0 ? 1 : a;
   if (a === -1) return mod(vm, b, 2) === 0 ? 1 : -1;
-  if (typeof b === 'bigint' || (bitLength(a) - 1) * b > MAX_INT_BITS) tooBig();
+  if (typeof b === 'bigint' || (bitLength(a) - 1) * b > MAX_INT_BITS) tooBig(vm);
   vm.charge((bitLength(a) * b) >> 8);
   return big(vm, BigInt(a) ** BigInt(b));
 }
@@ -149,7 +149,7 @@ export function shift(vm: VM, a: Int, b: Int, left: boolean): Int {
   if (b < 0) throw err('ValueError', 'negative shift count');
   if (left) {
     if (a === 0) return 0;
-    if (typeof b === 'bigint' || bitLength(a) + b > MAX_INT_BITS) tooBig();
+    if (typeof b === 'bigint' || bitLength(a) + b > MAX_INT_BITS) tooBig(vm);
     return big(vm, BigInt(a) << BigInt(b));
   }
   if (typeof b === 'bigint' || b > MAX_INT_BITS) return a < 0 ? -1 : 0;
@@ -260,7 +260,7 @@ export function parseInt10(vm: VM, text: string, base: number): Int {
   if (!s) throw bad();
   s = s.replace(/[\u0660-\u0669\u0966-\u096f]/g, (c) => String((c.charCodeAt(0) - (c < '\u0700' ? 0x660 : 0x966))));
   if (base === 10 && s.length > 4300) throw err('ValueError', `Exceeds the limit (4300 digits) for integer string conversion: value has ${s.length} digits; use sys.set_int_max_str_digits() to increase the limit`);
-  if (s.length > 300_000) tooBig();
+  if (s.length > 300_000) tooBig(vm);
   vm.charge(s.length);
   for (let i = 0; i < s.length; i++) {
     const c = s.charCodeAt(i);
@@ -270,6 +270,6 @@ export function parseInt10(vm: VM, text: string, base: number): Int {
   let r: bigint;
   if (base === 10) r = BigInt(s);
   else if (base === 16 || base === 8 || base === 2) r = BigInt({ 16: '0x', 8: '0o', 2: '0b' }[base] + s);
-  else { r = 0n; const B = BigInt(base); if (s.length > 10_000) tooBig(); for (const ch of s) r = r * B + BigInt(parseInt(ch, 36)); }
+  else { r = 0n; const B = BigInt(base); if (s.length > 10_000) tooBig(vm); for (const ch of s) r = r * B + BigInt(parseInt(ch, 36)); }
   return norm(neg ? -r : r);
 }
